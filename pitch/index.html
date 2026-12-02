@@ -476,6 +476,24 @@
     #splash .name { font-size: 38px; }
     .ad { font-size: 16px !important; }
   }
+
+  .budrow { display: flex; gap: 18px; align-items: stretch; justify-content: center; max-width: 760px; margin: 0 auto; }
+  .budrow .boxw { margin: 0; }
+  .budrow .bigbudget { flex: 0 0 300px; display: flex; flex-direction: column; justify-content: center; }
+  .budrow .bigbudget .amt { font-size: 70px; }
+  .bud-sub { font: italic 13px Georgia, serif; color: #444; }
+  .budlist { flex: 1; text-align: left; }
+  .budlist table { width: 100%; border-collapse: collapse; font: 14px "Courier New", monospace; }
+  .budlist td { padding: 4px 6px; border-bottom: 1px dotted #999; } .budlist td:last-child { text-align: right; white-space: nowrap; }
+  .budlist tr.tot td { border-top: 2px solid #000; border-bottom: 0; font-weight: bold; color: #c00; }
+  .inkind { font: 12px Verdana, Arial, sans-serif; margin-top: 8px; color: #333; }
+  .famt.sm { font-size: 72px; margin: 4px 0; } .famt.sm span { font-size: 32px; }
+  .fcard { padding: 22px 34px !important; }
+  .lineitems { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; margin-top: 6px; }
+  .lineitems th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5d6b78; font-weight: 600; padding: 6px 10px; border-bottom: 2px solid #e3e6ea; }
+  .lineitems td { padding: 7px 10px; border-bottom: 1px solid #eef0f3; } .lineitems td:last-child, .lineitems th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .lineitems tr.tot td { font-weight: 700; color: #123b2f; border-bottom: 0; border-top: 2px solid #123b2f; }
+  .finkind { margin-top: 10px; font-size: 12px; color: #5d6b78; text-align: left; }
 </style>
 <style>
   html, body { background: #000; overflow: hidden; }
@@ -1195,7 +1213,7 @@ function cmfPage(key) {
   if (key === "home") body = `\n    <p class="lead chunk">WATCH ME CUT OFF MY FEET...<br><span class="liveword">LIVE!</span></p>\n    <div class="homerow chunk"><p class="body16" style="text-align:left;margin:0">Prepare yourself for an adventure like you have never before experienced. In an unprecedented event... LIVE via webcam access... you can watch me amputate my legs with a homemade guillotine!</p>\n      <div class="photo90"><img src="img/guilpaul.jpg" alt=""><div class="cap90">Me with my homemade guillotine!</div></div></div>`; else if ([ "premise", "story", "world" ].includes(key)) {
     const s = C[key];
     body = `\n    <div class="sec chunk">${esc(s.title)}${s.part ? ` <span style="font-size:.7em">&middot; ${esc(s.part)}</span>` : ""}</div>\n    ${s.collage ? `<div class="collage chunk">\n      <figure class="big">${IMG(s.collage[0].img, "image", s.collage[0].w || 440, s.collage[0].h || 300)}${s.collage[0].credit ? `<figcaption>${esc(s.collage[0].credit)}</figcaption>` : ""}</figure>\n      <div class="col">${s.collage.slice(1).map((c => `<figure>${IMG(c.img, "image", c.w || 236, c.h || 138)}${c.credit ? `<figcaption>${esc(c.credit)}</figcaption>` : ""}</figure>`)).join("")}</div></div>` : `<div class="imgrow chunk"${s.credit ? ' style="flex-direction:column;align-items:center;gap:3px"' : ""}>${IMG(s.img, s.part + " image", s.pushin ? 525 : 480, s.pushin ? 350 : 240)}${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ""}</div>`}\n    ${s.text ? `<p class="body16 chunk">${T(s.text)}</p>` : ""}`;
-  } else if (key === "meets") body = `\n    <div class="sec chunk">Think of it like...</div>\n    <div class="meets chunk"><figure class="poster">${IMG(C.meets.a.img, C.meets.a.name, 230, 345)}<figcaption>${esc(C.meets.a.name)}</figcaption></figure><div class="x">meets</div><figure class="poster">${IMG(C.meets.b.img, C.meets.b.name, 230, 345)}<figcaption>${esc(C.meets.b.name)}</figcaption></figure></div>`; else if (key === "funding") body = `\n    <div class="sec chunk">Funding</div>\n    <div class="boxw chunk bigbudget"><h3>PRODUCTION BUDGET</h3><div class="amt">$3,000</div></div>`;
+  } else if (key === "meets") body = `\n    <div class="sec chunk">Think of it like...</div>\n    <div class="meets chunk"><figure class="poster">${IMG(C.meets.a.img, C.meets.a.name, 230, 345)}<figcaption>${esc(C.meets.a.name)}</figcaption></figure><div class="x">meets</div><figure class="poster">${IMG(C.meets.b.img, C.meets.b.name, 230, 345)}<figcaption>${esc(C.meets.b.name)}</figcaption></figure></div>`; else if (key === "funding") body = `\n    <div class="sec chunk">Funding</div>\n    <div class="budrow chunk"><div class="boxw bigbudget"><h3>PRODUCTION BUDGET</h3><div class="amt">$3,000</div><div class="bud-sub">scalable with more funding</div></div>\n    <div class="boxw budlist"><h3>WHERE THE MONEY GOES</h3><table>\n      <tr><td>Cast (4 actors, 2 days)</td><td>$1,200</td></tr>\n      <tr><td>Production design: guillotine, 2001 set</td><td>$700</td></tr>\n      <tr><td>Food for cast &amp; crew</td><td>$500</td></tr>\n      <tr><td>Wardrobe, makeup &amp; blood</td><td>$150</td></tr>\n      <tr><td>Insurance</td><td>$150</td></tr>\n      <tr><td>Contingency (10%)</td><td>$300</td></tr>\n      <tr class="tot"><td>TOTAL</td><td>$3,000</td></tr></table>\n      <div class="inkind"><b>IN-KIND:</b> cameras &amp; gear (the U + my own), drives, location</div></div></div>`;
   const nav = `<a class="nh">MENU</a>` + CMF_NAV.map((([k, l]) => `<a class="nb${k === key ? " cur" : ""}">${l}</a>`)).join("");
   return `<div class="site">\n    <div class="top90 chunk"><div class="mast90">CUT OFF MY FEET</div><div class="sub90">~ The Official Homepage of Jimmy Miller ~</div></div>\n    <div class="marq90 chunk"><span>*** THE BROADCAST IS JANUARY 8TH, 2002 *** HELP JIMMY GET HIS LEGS *** PLEASE TELL YOUR FRIENDS ABOUT THIS SITE ***</span></div>\n    <table class="lay"><tr><td class="navcol chunk">${nav}</td><td class="maincol">${body}</td></tr></table></div>`;
 }
@@ -1854,7 +1872,7 @@ function socialPage() {
 }
 
 function fundsPage() {
-  return pcHead().replace('<span class="on">Careers</span>', "<span>Careers</span>").replace("Human Resources", "Office of the Treasurer") + `\n  <div class="funds fadein">\n    <div class="empcrumb">Treasurer &rsaquo; Reclaimed Funds &rsaquo; <b>Disbursement 2291</b></div>\n    <div class="fcard">\n      <div class="flabel">RECLAIMED FUNDS &middot; APPROVED FOR DISBURSEMENT</div>\n      <div class="famt">$3,000<span>.00</span></div>\n      <div class="fstatus"><span class="pill ok">Approved</span><span class="fsub">Project: <b>DINNERTIME</b></span></div>\n      <table class="emptab">\n        <tr><td>Source</td><td>Reclaimed municipal funds</td><td>Classification</td><td>General Municipalities</td></tr>\n        <tr><td>Department</td><td>City Hall, Lower Level</td><td>Authorized by</td><td>Office of the Mayor</td></tr>\n      </table>\n    </div>\n  </div>`;
+  return pcHead().replace('<span class="on">Careers</span>', "<span>Careers</span>").replace("Human Resources", "Office of the Treasurer") + `\n  <div class="funds fadein">\n    <div class="empcrumb">Treasurer &rsaquo; Reclaimed Funds &rsaquo; <b>Disbursement 2291</b></div>\n    <div class="fcard">\n      <div class="flabel">RECLAIMED FUNDS &middot; APPROVED FOR DISBURSEMENT</div>\n      <div class="famt sm">$3,000<span>.00</span></div>\n      <div class="fstatus"><span class="pill ok">Approved</span><span class="fsub">Project: <b>DINNERTIME</b></span></div>\n      <table class="lineitems">\n        <tr><th>Line item</th><th>Amount</th></tr>\n        <tr><td>Cast (4 actors, 2 days)</td><td>$1,200.00</td></tr>\n        <tr><td>Food: cast &amp; crew, on-camera chickens</td><td>$500.00</td></tr>\n        <tr><td>Harold: mask, costume, practical gore</td><td>$450.00</td></tr>\n        <tr><td>Production design: basement, red line, dining room</td><td>$400.00</td></tr>\n        <tr><td>Insurance</td><td>$150.00</td></tr>\n        <tr><td>Contingency (10%)</td><td>$300.00</td></tr>\n        <tr class="tot"><td>Total disbursement</td><td>$3,000.00</td></tr>\n      </table>\n      <div class="finkind">In-kind: camera &amp; gear (University), drives, location &middot; Authorized by the Office of the Mayor</div>\n    </div>\n  </div>`;
 }
 
 const CHAR_PAGES = {
