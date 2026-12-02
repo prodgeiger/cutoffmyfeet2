@@ -509,6 +509,18 @@
     -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 46%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 60% 62% at 50% 46%, transparent 55%, #000 100%); }
   #dolly .dvig { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 75% at 50% 46%, transparent 50%, rgba(0,0,0,.55) 100%); }
   .dglare { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.07) 48%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.05) 53%, transparent 62%); background-size: 220% 100%; background-position: 30% 0; }
+
+  #w-browser.bmin { display: none !important; }
+  .pwin { position: absolute; width: auto; }
+  .pwin.pop { animation: pwpop .22s ease-out; }
+  @keyframes pwpop { from { transform: scale(.85); opacity: 0; } }
+  .folderwin { width: 600px; }
+  .fgrid { background: #fff; box-shadow: var(--sunken); display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 12px; }
+  .fthumb { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #000; text-align: center; word-break: break-all; }
+  .fthumb img { width: 110px; height: 80px; object-fit: cover; border: 1px solid #808080; background: #eee; }
+  .viewer .vimg { background: #808080; box-shadow: var(--sunken); padding: 6px; display: flex; justify-content: center; }
+  .viewer .vimg img { display: block; max-width: 640px; width: auto; height: auto; }
+  .viewer .statusbar div:last-child { flex: 0 0 60px; }
 </style>
 <style>
   html, body { background: #000; overflow: hidden; }
@@ -1104,7 +1116,7 @@ const CONTENT = {
 
 const SND = {};
 
-[ "startup", "error", "ding", "click", "im", "shutdown" ].forEach((n => {
+[ "startup", "error", "ding", "click", "im", "shutdown", "trash" ].forEach((n => {
   const a = new Audio("../sounds/" + n + ".mp3");
   a.preload = "auto";
   SND[n] = a;
@@ -1125,6 +1137,7 @@ function play(n, vol = 1, throttle = 0) {
 
 const ICONS = {
   computer: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="4" y="3" width="24" height="18" fill="#c0c0c0" stroke="#000"/><rect x="7" y="6" width="18" height="12" fill="#008080"/><rect x="12" y="21" width="8" height="3" fill="#808080"/><rect x="6" y="24" width="20" height="5" fill="#c0c0c0" stroke="#000"/><rect x="20" y="26" width="4" height="1" fill="#0a0"/></svg>',
+  binfull: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path d="M10 3h5l1 4h-6zM16 2h6l-1 5h-5zM12 5l8-2 1 4h-8z" fill="#fff" stroke="#000"/><rect x="7" y="6" width="18" height="3" fill="#c0c0c0" stroke="#000"/><path d="M9 9h14l-2 20H11z" fill="#dfdfdf" stroke="#000"/><path d="M13 12v14M16 12v14M19 12v14" stroke="#808080"/></svg>',
   bin: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="7" y="6" width="18" height="3" fill="#c0c0c0" stroke="#000"/><path d="M9 9h14l-2 20H11z" fill="#dfdfdf" stroke="#000"/><path d="M13 12v14M16 12v14M19 12v14" stroke="#808080"/></svg>',
   globe: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><circle cx="16" cy="16" r="12" fill="#1e5fd6" stroke="#000"/><path d="M9 9h6v4h-3v4h-4zM18 6h4v4h4v6h-4v-3h-4zM14 19h6v6h-4v3h-2z" fill="#2a2"/><ellipse cx="16" cy="16" rx="5" ry="12" fill="none" stroke="#9cf" stroke-width=".8"/><path d="M4 16h24" stroke="#9cf" stroke-width=".8"/></svg>',
   note: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path d="M7 3h13l5 5v21H7z" fill="#fff" stroke="#000"/><path d="M20 3v5h5" fill="#c0c0c0" stroke="#000"/><path d="M10 12h12M10 15h12M10 18h12M10 21h9M10 24h12" stroke="#000080"/></svg>',
@@ -1329,9 +1342,13 @@ const STEPS = [];
   }, "clear", "clear pop-ups");
   add(tab("cmf", "cmf", "home"), "page", "cutoffmyfeet.net");
   add(tab("cmf", "cmf", "diary"), "diary", "Jimmy's video diary (zoom into pixels)");
-  add(tab("cmf", "cmf", "premise"), "page", "story part 1");
-  add(tab("cmf", "cmf", "story"), "page", "story part 2");
-  add(tab("cmf", "cmf", "world"), "page", "story part 3");
+  add({ bmin: true }, "min", "minimize the browser");
+  add({ folder: true }, "folder", "open the photos folder");
+  add({ photos: 1 }, "photo", "story part 1 photo");
+  add({ photos: 2 }, "photo", "story part 2 photos");
+  add({ photos: 3 }, "photo", "story part 3 photos");
+  add({ photos: 0, folder: false, trashed: true }, "trash", "trash the photos");
+  add({ bmin: false }, "restore", "back to the browser");
   add(tab("cmf", "cmf", "meets"), "page", "X meets Y");
   add(tab("nl", "nl", 0), "page", "character 1");
   add(tab("nl", "nl", 1), "page", "character 2");
@@ -1513,6 +1530,18 @@ function renderBrowser(st, animate) {
   page.innerHTML = cur.html;
   page.scrollTop = 0;
   const chunks = [ ...page.querySelectorAll(".chunk") ];
+  const changed = w.dataset.active !== st.active;
+  w.dataset.active = st.active;
+  if (animate && changed) {
+    page.style.visibility = "hidden";
+    typeUrl(cur.url, gen).then(ok => {
+      if (!ok) return;
+      page.style.visibility = "";
+      loadEffect(chunks, cur.url, gen);
+    });
+    return;
+  }
+  page.style.visibility = "";
   if (!animate) {
     chunks.forEach((c => c.classList.add("in")));
     $("bstatus").textContent = "Done";
@@ -2057,6 +2086,141 @@ function startDiary(g, animate) {
   else stat.textContent = "Ready";
 }
 
+
+async function typeUrl(url, g) {
+  const el = $("url"), shown = url.replace(/^https?:\/\//, "");
+  el.textContent = "";
+  $("bstatus").textContent = "";
+  if (!await wait(250, g)) return false;
+  for (let i = 1; i <= shown.length; i++) {
+    el.textContent = shown.slice(0, i);
+    play("click", .12, 25);
+    if (!await wait(28 + Math.random() * 40, g)) return false;
+  }
+  if (!await wait(260, g)) return false;
+  el.textContent = url;
+  return true;
+}
+
+const PHOTO_SETS = [
+  [ { img: "primetime.jpg", name: "primetime_2026.jpg", credit: "Primetime (2026)", x: .5, y: .5, h: 560 } ],
+  [ { img: "story2a.jpg", name: "tom_at_the_farm_2014.jpg", credit: "Tom at the Farm (2014)", x: .34, y: .36, h: 380 },
+    { img: "story2b.jpg", name: "primetime_2026_2.jpg", credit: "Primetime (2026)", x: .72, y: .3, h: 250 },
+    { img: "story2c.jpg", name: "natural_born_killers_1994.jpg", credit: "Natural Born Killers (1994)", x: .64, y: .7, h: 260 } ],
+  [ { img: "story3c.jpg", name: "vanilla_sky_2001.jpg", credit: "Vanilla Sky (2001)", x: .36, y: .4, h: 400 },
+    { img: "story3a.jpg", name: "amer_2009.jpg", credit: "Amer (2009)", x: .72, y: .32, h: 200 },
+    { img: "story3b.jpg", name: "blackberry_2023.jpg", credit: "BlackBerry (2023)", x: .7, y: .7, h: 250 } ]
+];
+
+function deskIcon(label) {
+  return [ ...$("icons").querySelectorAll(".icon") ].find(i => i.textContent.trim() === label);
+}
+function stageRect(el) {
+  const k = stage.getBoundingClientRect().width / stage.offsetWidth, sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: (r.left - sr.left) / k, y: (r.top - sr.top) / k, w: r.width / k, h: r.height / k };
+}
+function pwin(id, title, html, x, y, cls = "") {
+  let el = $(id);
+  if (!el) {
+    el = document.createElement("div");
+    el.id = id;
+    el.className = "win open active pwin " + cls;
+    el.innerHTML = `<div class="title"><svg data-i="${cls.includes("viewer") ? "img" : "folder"}"></svg><span class="t">${title}</span><button class="tb">_</button><button class="tb">&#9633;</button><button class="tb x">&#10005;</button></div>${html}`;
+    $("desktop").appendChild(el);
+    paintIcons(el);
+  }
+  el.style.left = x + "px"; el.style.top = y + "px";
+  return el;
+}
+function folderWin() {
+  const thumbs = PHOTO_SETS.flat().map(p => `<div class="fthumb"><img src="img/${p.img}" alt=""><span>${p.name}</span></div>`).join("");
+  return pwin("w-folder", "cut off my feet", `<div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="fgrid">${thumbs}</div><div class="statusbar"><div>7 object(s)</div><div>2.4MB</div></div>`, 120, 40, "folderwin");
+}
+function viewerWin(set, j) {
+  const p = PHOTO_SETS[set][j], id = `w-ph${set}${j}`;
+  const el = pwin(id, p.name + " - Image Viewer", `<div class="vimg"><img src="img/${p.img}" alt="" style="max-height:${p.h}px"></div><div class="statusbar"><div>${p.credit}</div><div>100%</div></div>`, 0, 0, "viewer");
+  const place = () => {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = Math.max(100, Math.min(SW - w - 10, SW * p.x - w / 2)) + "px";
+    el.style.top = Math.max(8, Math.min(SH - h - 38, SH * p.y - h / 2)) + "px";
+  };
+  const im = el.querySelector("img");
+  if (im.complete) place(); else im.onload = place;
+  place();
+  return el;
+}
+function setBin(full) {
+  const ic = deskIcon("Recycle Bin"); if (!ic) return;
+  const tmp = document.createElement("div"); tmp.innerHTML = ICONS[full ? "binfull" : "bin"];
+  ic.querySelector("svg").replaceWith(tmp.firstChild);
+}
+let zTop = 9000;
+function renderDesk(st, a, g) {
+  const w = $("w-browser"), task = $("tasks").querySelector(".task");
+  // minimize / restore
+  if (st.bmin) {
+    if (a === "min") {
+      const t = task ? stageRect(task) : { x: 100, y: SH - 26, w: 160, h: 22 };
+      w.style.transformOrigin = "0 0";
+      w.style.transition = "transform .42s cubic-bezier(.5,0,.9,.6), opacity .42s";
+      w.getBoundingClientRect();
+      w.style.transform = `translate(${t.x}px, ${t.y}px) scale(${t.w / SW}, ${t.h / SH})`;
+      w.style.opacity = ".3";
+      wait(440, g).then(ok => { if (!ok) return; w.classList.add("bmin"); w.style.transition = ""; w.style.transform = ""; w.style.opacity = ""; });
+      play("click", .5);
+    } else { w.classList.add("bmin"); w.style.transform = ""; w.style.opacity = ""; }
+    if (task) task.classList.remove("active");
+  } else {
+    if (a === "restore") {
+      const t = task ? stageRect(task) : { x: 100, y: SH - 26, w: 160, h: 22 };
+      w.classList.remove("bmin");
+      w.style.transition = ""; w.style.transformOrigin = "0 0";
+      w.style.transform = `translate(${t.x}px, ${t.y}px) scale(${t.w / SW}, ${t.h / SH})`; w.style.opacity = ".3";
+      w.getBoundingClientRect();
+      w.style.transition = "transform .42s cubic-bezier(.1,.4,.5,1), opacity .42s";
+      w.style.transform = ""; w.style.opacity = "";
+      play("click", .5);
+    } else if (w.classList.contains("bmin")) { w.classList.remove("bmin"); w.style.transform = ""; w.style.opacity = ""; }
+  }
+  setBin(!!st.trashed);
+  // trash animation: fly every open photo window and the folder into the bin
+  if (a === "trash") {
+    const bin = deskIcon("Recycle Bin"), b = bin ? stageRect(bin) : { x: 20, y: 120, w: 60, h: 60 };
+    const wins = [ ...document.querySelectorAll(".pwin") ];
+    setBin(false);
+    wins.forEach((el, i) => {
+      const r = stageRect(el);
+      el.style.transformOrigin = "0 0";
+      el.style.transition = `transform .55s cubic-bezier(.6,0,.9,.5) ${i * .07}s, opacity .55s ${i * .07}s`;
+      el.style.transform = `translate(${b.x + b.w / 2 - r.x}px, ${b.y + b.h / 3 - r.y}px) scale(.04)`;
+      el.style.opacity = "0";
+    });
+    const tot = 550 + wins.length * 70;
+    wait(tot * .55, g).then(ok => { if (ok) play("trash", .7); });
+    wait(tot, g).then(ok => { if (!ok) return; wins.forEach(el => el.remove()); setBin(true); if (bin) { bin.classList.add("sel"); wait(500, g).then(ok2 => ok2 && bin.classList.remove("sel")); } });
+    return;
+  }
+  // folder
+  const fIcon = deskIcon("cut off my feet");
+  if (st.folder) {
+    if (a === "folder") {
+      if (fIcon) fIcon.classList.add("sel");
+      play("click", .4); wait(160, g).then(ok => ok && play("click", .4));
+      wait(380, g).then(ok => { if (!ok) return; if (fIcon) fIcon.classList.remove("sel"); const f = folderWin(); f.style.zIndex = ++zTop; f.classList.add("pop"); });
+    } else { const f = folderWin(); if (!f.style.zIndex) f.style.zIndex = ++zTop; }
+  } else { const f = $("w-folder"); if (f) f.remove(); }
+  // photo viewers
+  document.querySelectorAll(".pwin.viewer").forEach(el => { const set = +el.id[4]; if (set >= (st.photos || 0)) el.remove(); });
+  for (let set = 0; set < (st.photos || 0); set++) {
+    const fresh = a === "photo" && set === st.photos - 1;
+    PHOTO_SETS[set].forEach((p, j) => {
+      if (fresh) {
+        wait(120 + j * 260, g).then(ok => { if (!ok) return; const v = viewerWin(set, j); v.style.zIndex = ++zTop; v.classList.add("pop"); play("click", .35); });
+      } else if (!$(`w-ph${set}${j}`)) { const v = viewerWin(set, j); v.style.zIndex = ++zTop; }
+    });
+  }
+}
+
 function render(i, animate) {
   gen++;
   const g = gen;
@@ -2103,6 +2267,7 @@ function render(i, animate) {
       }
     } else clearPopups();
     renderBrowser(st, a === "page" || a === "diary");
+    renderDesk(st, a, g);
     const tb = st.tabs.find(t => t.id === st.active);
     if (tb && tb.arg === "diary") startDiary(g, a === "diary");
   }
