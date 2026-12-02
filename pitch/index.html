@@ -522,6 +522,7 @@
   .viewer .vimg img { display: block; max-width: 640px; width: auto; height: auto; }
   .viewer .statusbar div:last-child { flex: 0 0 60px; }
   .tb.down { box-shadow: var(--pressed); }
+  .workwin .vimg img { image-rendering: pixelated; filter: blur(.35px); }
 </style>
 <style>
   html, body { background: #000; overflow: hidden; }
@@ -2154,11 +2155,11 @@ function setBin(full) {
 let zTop = 9000;
 
 const WORK_SET = [
-  { img: "work1.jpg", name: "night_shoot.jpg", credit: "Behind the scenes", x: .15, y: .43, h: 400 },
-  { img: "work2.jpg", name: "peanuts_still.jpg", credit: "Peanuts", x: .38, y: .3, h: 300 },
-  { img: "work5.jpg", name: "music_video_bts.jpg", credit: "Behind the scenes", x: .87, y: .43, h: 400 },
-  { img: "work3.jpg", name: "me_and_bigfoot.jpg", credit: "Behind the scenes", x: .68, y: .36, h: 360 },
-  { img: "work4.jpg", name: "on_set_directing.jpg", credit: "Behind the scenes", x: .48, y: .67, h: 290 }
+  { img: "work1.jpg", name: "night_shoot.jpg", credit: "Behind the scenes", x: .16, y: .43, h: 340 },
+  { img: "work2.jpg", name: "peanuts_still.jpg", credit: "Peanuts", x: .38, y: .3, h: 255 },
+  { img: "work5.jpg", name: "music_video_bts.jpg", credit: "Behind the scenes", x: .86, y: .43, h: 340 },
+  { img: "work3.jpg", name: "me_and_bigfoot.jpg", credit: "Behind the scenes", x: .67, y: .37, h: 310 },
+  { img: "work4.jpg", name: "on_set_directing.jpg", credit: "Behind the scenes", x: .48, y: .66, h: 250 }
 ];
 function workWin(j) {
   const p = WORK_SET[j], id = `w-wk${j}`;
