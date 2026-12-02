@@ -521,6 +521,7 @@
   .viewer .vimg { background: #808080; box-shadow: var(--sunken); padding: 6px; display: flex; justify-content: center; }
   .viewer .vimg img { display: block; max-width: 640px; width: auto; height: auto; }
   .viewer .statusbar div:last-child { flex: 0 0 60px; }
+  .tb.down { box-shadow: var(--pressed); }
 </style>
 <style>
   html, body { background: #000; overflow: hidden; }
@@ -1332,8 +1333,12 @@ const STEPS = [];
     screen: "title"
   }, "login", "log in: title card");
   add({
-    screen: "desktop"
-  }, "desk", "desktop");
+    screen: "desktop",
+    work: true
+  }, "desk", "desktop with my work open");
+  add({
+    work: false
+  }, "closework", "close my work photos");
   add({
     popups: true
   }, "storm", "pop-up storm");
@@ -2146,7 +2151,58 @@ function setBin(full) {
   ic.querySelector("svg").replaceWith(tmp.firstChild);
 }
 let zTop = 9000;
+
+const WORK_SET = [
+  { img: "work1.jpg", name: "night_shoot.jpg", credit: "Behind the scenes", x: .15, y: .43, h: 400 },
+  { img: "work2.jpg", name: "peanuts_still.jpg", credit: "Peanuts", x: .38, y: .3, h: 300 },
+  { img: "work5.jpg", name: "music_video_bts.jpg", credit: "Behind the scenes", x: .87, y: .43, h: 400 },
+  { img: "work3.jpg", name: "me_and_bigfoot.jpg", credit: "Behind the scenes", x: .68, y: .36, h: 360 },
+  { img: "work4.jpg", name: "on_set_directing.jpg", credit: "Behind the scenes", x: .48, y: .67, h: 290 }
+];
+function workWin(j) {
+  const p = WORK_SET[j], id = `w-wk${j}`;
+  let el = $(id);
+  if (!el) {
+    el = document.createElement("div");
+    el.id = id;
+    el.className = "win open active pwin viewer workwin";
+    el.innerHTML = `<div class="title"><svg data-i="img"></svg><span class="t">${p.name} - Image Viewer</span><button class="tb">_</button><button class="tb">&#9633;</button><button class="tb x">&#10005;</button></div><div class="vimg"><img src="img/${p.img}" alt="" style="max-height:${p.h}px"></div><div class="statusbar"><div>${p.credit}</div><div>100%</div></div>`;
+    $("desktop").appendChild(el);
+    paintIcons(el);
+  }
+  const place = () => {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = Math.max(100, Math.min(SW - w - 10, SW * p.x - w / 2)) + "px";
+    el.style.top = Math.max(8, Math.min(SH - h - 38, SH * p.y - h / 2)) + "px";
+  };
+  const im = el.querySelector("img");
+  if (im.complete) place(); else im.onload = place;
+  place();
+  return el;
+}
+function renderWork(st, a, g) {
+  const open = [ ...document.querySelectorAll(".workwin") ];
+  if (st.work) {
+    WORK_SET.forEach((p, j) => {
+      if (a === "desk") {
+        wait(1500 + j * 220, g).then(ok => { if (!ok) return; const v = workWin(j); v.style.zIndex = ++zTop; v.classList.add("pop"); play("click", .3); });
+      } else if (!$(`w-wk${j}`)) { const v = workWin(j); v.style.zIndex = ++zTop; }
+    });
+  } else if (a === "closework" && open.length) {
+    open.sort((x, y) => (+y.style.zIndex || 0) - (+x.style.zIndex || 0)).forEach((el, i) => {
+      wait(i * 230, g).then(ok => {
+        if (!ok) return;
+        const x = el.querySelector(".tb.x"); if (x) x.classList.add("down");
+        play("click", .45);
+        el.style.transition = "transform .16s ease-in, opacity .16s";
+        el.style.transform = "scale(.92)"; el.style.opacity = "0";
+        wait(170, g).then(ok2 => { if (ok2) el.remove(); });
+      });
+    });
+  } else open.forEach(el => el.remove());
+}
 function renderDesk(st, a, g) {
+  renderWork(st, a, g);
   const w = $("w-browser"), task = $("tasks").querySelector(".task");
   // minimize / restore
   if (st.bmin) {
@@ -2177,7 +2233,7 @@ function renderDesk(st, a, g) {
   // trash animation: fly every open photo window and the folder into the bin
   if (a === "trash") {
     const bin = deskIcon("Recycle Bin"), b = bin ? stageRect(bin) : { x: 20, y: 120, w: 60, h: 60 };
-    const wins = [ ...document.querySelectorAll(".pwin") ];
+    const wins = [ ...document.querySelectorAll(".pwin:not(.workwin)") ];
     setBin(false);
     wins.forEach((el, i) => {
       const r = stageRect(el);
@@ -2201,7 +2257,7 @@ function renderDesk(st, a, g) {
     } else { const f = folderWin(); if (!f.style.zIndex) f.style.zIndex = ++zTop; }
   } else { const f = $("w-folder"); if (f) f.remove(); }
   // photo viewers
-  document.querySelectorAll(".pwin.viewer").forEach(el => { const set = +el.id[4]; if (set >= (st.photos || 0)) el.remove(); });
+  document.querySelectorAll(".pwin.viewer:not(.workwin)").forEach(el => { const set = +el.id[4]; if (set >= (st.photos || 0)) el.remove(); });
   for (let set = 0; set < (st.photos || 0); set++) {
     const fresh = a === "photo" && set === st.photos - 1;
     PHOTO_SETS[set].forEach((p, j) => {
