@@ -494,6 +494,15 @@
   .lineitems td { padding: 7px 10px; border-bottom: 1px solid #eef0f3; } .lineitems td:last-child, .lineitems th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
   .lineitems tr.tot td { font-weight: 700; color: #123b2f; border-bottom: 0; border-top: 2px solid #123b2f; }
   .finkind { margin-top: 10px; font-size: 12px; color: #5d6b78; text-align: left; }
+
+  .dplayer { width: 500px; margin: 4px auto 0; background: #c0c0c0; border: 2px outset #fff; padding: 3px; font: 11px Tahoma, Arial, sans-serif; text-align: left; }
+  .dph { background: linear-gradient(90deg, #333, #666); color: #fff; padding: 2px 4px; font-weight: bold; display: flex; justify-content: space-between; }
+  .dscreen { position: relative; width: 488px; height: 366px; background: #000; border: 2px inset #fff; overflow: hidden; }
+  #dcv { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .dmask { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
+    background: linear-gradient(rgba(0,0,0,.75) 0 16%, transparent 16% 100%), repeating-linear-gradient(90deg, #ff3b3b 0 33.3%, #3bff6b 33.3% 66.6%, #3b6bff 66.6% 100%);
+    background-size: 100% calc(100% / 120), calc(100% / 160) 100%; }
+  #desktop { will-change: transform; }
 </style>
 <style>
   html, body { background: #000; overflow: hidden; }
@@ -1210,7 +1219,7 @@ const CMF_NAV = [ [ "home", "Home" ], [ "premise", "Story: Part 1" ], [ "story",
 function cmfPage(key) {
   const C = CONTENT;
   let body = "";
-  if (key === "home") body = `\n    <p class="lead chunk">WATCH ME CUT OFF MY FEET...<br><span class="liveword">LIVE!</span></p>\n    <div class="homerow chunk"><p class="body16" style="text-align:left;margin:0">Prepare yourself for an adventure like you have never before experienced. In an unprecedented event... LIVE via webcam access... you can watch me amputate my legs with a homemade guillotine!</p>\n      <div class="photo90"><img src="img/guilpaul.jpg" alt=""><div class="cap90">Me with my homemade guillotine!</div></div></div>`; else if ([ "premise", "story", "world" ].includes(key)) {
+  if (key === "diary") body = `\n    <div class="sec chunk">A message from Jimmy</div>\n    <div class="dplayer chunk"><div class="dph"><span>StreamCast Player 6.0</span><span>jimmy_message.rm</span></div><div class="dscreen"><canvas id="dcv" width="160" height="120"></canvas><div class="dmask" id="dmask"></div></div><div class="pctl"><button>&#9654;</button><button>&#9632;</button><div class="seekbar"><i id="dseek"></i></div><div class="stat" id="dstat">Contacting...</div></div></div>`; else if (key === "home") body = `\n    <p class="lead chunk">WATCH ME CUT OFF MY FEET...<br><span class="liveword">LIVE!</span></p>\n    <div class="homerow chunk"><p class="body16" style="text-align:left;margin:0">Prepare yourself for an adventure like you have never before experienced. In an unprecedented event... LIVE via webcam access... you can watch me amputate my legs with a homemade guillotine!</p>\n      <div class="photo90"><img src="img/guilpaul.jpg" alt=""><div class="cap90">Me with my homemade guillotine!</div></div></div>`; else if ([ "premise", "story", "world" ].includes(key)) {
     const s = C[key];
     body = `\n    <div class="sec chunk">${esc(s.title)}${s.part ? ` <span style="font-size:.7em">&middot; ${esc(s.part)}</span>` : ""}</div>\n    ${s.collage ? `<div class="collage chunk">\n      <figure class="big">${IMG(s.collage[0].img, "image", s.collage[0].w || 440, s.collage[0].h || 300)}${s.collage[0].credit ? `<figcaption>${esc(s.collage[0].credit)}</figcaption>` : ""}</figure>\n      <div class="col">${s.collage.slice(1).map((c => `<figure>${IMG(c.img, "image", c.w || 236, c.h || 138)}${c.credit ? `<figcaption>${esc(c.credit)}</figcaption>` : ""}</figure>`)).join("")}</div></div>` : `<div class="imgrow chunk"${s.credit ? ' style="flex-direction:column;align-items:center;gap:3px"' : ""}>${IMG(s.img, s.part + " image", s.pushin ? 525 : 480, s.pushin ? 350 : 240)}${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ""}</div>`}\n    ${s.text ? `<p class="body16 chunk">${T(s.text)}</p>` : ""}`;
   } else if (key === "meets") body = `\n    <div class="sec chunk">Think of it like...</div>\n    <div class="meets chunk"><figure class="poster">${IMG(C.meets.a.img, C.meets.a.name, 230, 345)}<figcaption>${esc(C.meets.a.name)}</figcaption></figure><div class="x">meets</div><figure class="poster">${IMG(C.meets.b.img, C.meets.b.name, 230, 345)}<figcaption>${esc(C.meets.b.name)}</figcaption></figure></div>`; else if (key === "funding") body = `\n    <div class="sec chunk">Funding</div>\n    <div class="budrow chunk"><div class="boxw bigbudget"><h3>PRODUCTION BUDGET</h3><div class="amt">$3,000</div><div class="bud-sub">scalable with more funding</div></div>\n    <div class="boxw budlist"><h3>WHERE THE MONEY GOES</h3><table>\n      <tr><td>Cast (4 actors, 2 days)</td><td>$1,200</td></tr>\n      <tr><td>Production design: guillotine, 2001 set</td><td>$700</td></tr>\n      <tr><td>Food for cast &amp; crew</td><td>$500</td></tr>\n      <tr><td>Wardrobe, makeup &amp; blood</td><td>$150</td></tr>\n      <tr><td>Insurance</td><td>$150</td></tr>\n      <tr><td>Contingency (10%)</td><td>$300</td></tr>\n      <tr class="tot"><td>TOTAL</td><td>$3,000</td></tr></table>\n      <div class="inkind"><b>IN-KIND:</b> cameras &amp; gear (the U + my own), drives, location</div></div></div>`;
@@ -1313,6 +1322,7 @@ const STEPS = [];
     popups: false
   }, "clear", "clear pop-ups");
   add(tab("cmf", "cmf", "home"), "page", "cutoffmyfeet.net");
+  add(tab("cmf", "cmf", "diary"), "diary", "Jimmy's video diary (zoom into pixels)");
   add(tab("cmf", "cmf", "premise"), "page", "story part 1");
   add(tab("cmf", "cmf", "story"), "page", "story part 2");
   add(tab("cmf", "cmf", "world"), "page", "story part 3");
@@ -1974,12 +1984,72 @@ async function ndaSign(g) {
   $("pcurl").innerHTML = "<b>https://</b>" + PC_URL.done;
 }
 
+
+const DV = document.createElement("video");
+DV.src = "img/jimmy_diary.mp4";
+DV.preload = "auto";
+DV.playsInline = true;
+DV.style.cssText = "position:fixed;left:-9999px;width:2px;height:2px;opacity:0";
+document.body.appendChild(DV);
+let dvOk = false;
+DV.addEventListener("loadeddata", () => { dvOk = true; });
+DV.addEventListener("error", () => { dvOk = false; });
+
+function stopDiary() {
+  try { DV.pause(); } catch (e) {}
+  const d = $("desktop");
+  d.style.transition = "";
+  d.style.transform = "";
+}
+
+function startDiary(g, animate) {
+  const cv = $("dcv"); if (!cv) return;
+  const ctx = cv.getContext("2d"), mask = $("dmask"), seek = $("dseek"), stat = $("dstat");
+  const d = $("desktop"), k = stage.getBoundingClientRect().width / stage.offsetWidth;
+  let t0 = null, D = 25;
+  const draw = () => {
+    if (dvOk && DV.readyState >= 2) {
+      const vw = DV.videoWidth, vh = DV.videoHeight, r = Math.max(160 / vw, 120 / vh);
+      ctx.drawImage(DV, (160 - vw * r) / 2, (120 - vh * r) / 2, vw * r, vh * r);
+    } else {
+      const img = ctx.createImageData(160, 120);
+      for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 90 | 0; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+      ctx.putImageData(img, 0, 0);
+      ctx.fillStyle = "#ddd"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+      ctx.fillText("jimmy_message.rm", 80, 58); ctx.fillText("buffering...", 80, 72);
+    }
+  };
+  const begin = () => {
+    const cr = cv.getBoundingClientRect(), dr = d.getBoundingClientRect();
+    d.style.transformOrigin = `${(cr.left + cr.width / 2 - dr.left) / k}px ${(cr.top + cr.height / 2 - dr.top) / k}px`;
+    if (dvOk) { D = Math.min(120, Math.max(10, DV.duration || 25)); try { DV.currentTime = 0; DV.play().catch(() => {}); } catch (e) {} }
+    stat.textContent = "Playing";
+    t0 = performance.now();
+  };
+  const loop = now => {
+    if (g !== gen) return;
+    draw();
+    if (t0 !== null && animate) {
+      const p = Math.min(1, (now - t0) / (D * 1000)), e = Math.pow(p, 2.2), sc = 1 + 15 * e;
+      d.style.transform = `scale(${sc})`;
+      mask.style.opacity = Math.max(0, Math.min(.85, (sc - 2.5) / 6));
+      seek.style.width = (p * 100) + "%";
+      if (p >= 1) stat.textContent = "Stream ended";
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  if (animate) wait(1400, g).then(ok => { if (ok) begin(); });
+  else stat.textContent = "Ready";
+}
+
 function render(i, animate) {
   gen++;
   const g = gen;
   clearInterval(blinkIv);
   clearInterval(tcBlink);
   const {st: st, anim: anim} = STEPS[i];
+  stopDiary();
   const a = animate ? anim : null;
   showScreen(st.screen);
   if (st.screen === "login") {
@@ -2018,7 +2088,9 @@ function render(i, animate) {
         for (let k = 0; k < 30; k++) spawnPopup();
       }
     } else clearPopups();
-    renderBrowser(st, a === "page");
+    renderBrowser(st, a === "page" || a === "diary");
+    const tb = st.tabs.find(t => t.id === st.active);
+    if (tb && tb.arg === "diary") startDiary(g, a === "diary");
   }
   if (st.screen === "crash") {
     if (a === "crash") crash(g); else showScreen("black");
