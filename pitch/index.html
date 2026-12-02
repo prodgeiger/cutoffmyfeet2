@@ -501,7 +501,7 @@
   #dcv { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
   .dmask { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
     background: linear-gradient(rgba(0,0,0,.75) 0 16%, transparent 16% 100%), repeating-linear-gradient(90deg, #ff3b3b 0 33.3%, #3bff6b 33.3% 66.6%, #3b6bff 66.6% 100%);
-    background-size: 100% calc(100% / 120), calc(100% / 160) 100%; }
+    background-size: 100% calc(100% / 240), calc(100% / 320) 100%; }
   #desktop { will-change: transform; }
 </style>
 <style>
@@ -1219,7 +1219,7 @@ const CMF_NAV = [ [ "home", "Home" ], [ "premise", "Story: Part 1" ], [ "story",
 function cmfPage(key) {
   const C = CONTENT;
   let body = "";
-  if (key === "diary") body = `\n    <div class="sec chunk">A message from Jimmy</div>\n    <div class="dplayer chunk"><div class="dph"><span>StreamCast Player 6.0</span><span>jimmy_message.rm</span></div><div class="dscreen"><canvas id="dcv" width="160" height="120"></canvas><div class="dmask" id="dmask"></div></div><div class="pctl"><button>&#9654;</button><button>&#9632;</button><div class="seekbar"><i id="dseek"></i></div><div class="stat" id="dstat">Contacting...</div></div></div>`; else if (key === "home") body = `\n    <p class="lead chunk">WATCH ME CUT OFF MY FEET...<br><span class="liveword">LIVE!</span></p>\n    <div class="homerow chunk"><p class="body16" style="text-align:left;margin:0">Prepare yourself for an adventure like you have never before experienced. In an unprecedented event... LIVE via webcam access... you can watch me amputate my legs with a homemade guillotine!</p>\n      <div class="photo90"><img src="img/guilpaul.jpg" alt=""><div class="cap90">Me with my homemade guillotine!</div></div></div>`; else if ([ "premise", "story", "world" ].includes(key)) {
+  if (key === "diary") body = `\n    <div class="sec chunk">A message from Jimmy</div>\n    <div class="dplayer chunk"><div class="dph"><span>StreamCast Player 6.0</span><span>jimmy_message.rm</span></div><div class="dscreen"><canvas id="dcv" width="320" height="240"></canvas><div class="dmask" id="dmask"></div></div><div class="pctl"><button>&#9654;</button><button>&#9632;</button><div class="seekbar"><i id="dseek"></i></div><div class="stat" id="dstat">Contacting...</div></div></div>`; else if (key === "home") body = `\n    <p class="lead chunk">WATCH ME CUT OFF MY FEET...<br><span class="liveword">LIVE!</span></p>\n    <div class="homerow chunk"><p class="body16" style="text-align:left;margin:0">Prepare yourself for an adventure like you have never before experienced. In an unprecedented event... LIVE via webcam access... you can watch me amputate my legs with a homemade guillotine!</p>\n      <div class="photo90"><img src="img/guilpaul.jpg" alt=""><div class="cap90">Me with my homemade guillotine!</div></div></div>`; else if ([ "premise", "story", "world" ].includes(key)) {
     const s = C[key];
     body = `\n    <div class="sec chunk">${esc(s.title)}${s.part ? ` <span style="font-size:.7em">&middot; ${esc(s.part)}</span>` : ""}</div>\n    ${s.collage ? `<div class="collage chunk">\n      <figure class="big">${IMG(s.collage[0].img, "image", s.collage[0].w || 440, s.collage[0].h || 300)}${s.collage[0].credit ? `<figcaption>${esc(s.collage[0].credit)}</figcaption>` : ""}</figure>\n      <div class="col">${s.collage.slice(1).map((c => `<figure>${IMG(c.img, "image", c.w || 236, c.h || 138)}${c.credit ? `<figcaption>${esc(c.credit)}</figcaption>` : ""}</figure>`)).join("")}</div></div>` : `<div class="imgrow chunk"${s.credit ? ' style="flex-direction:column;align-items:center;gap:3px"' : ""}>${IMG(s.img, s.part + " image", s.pushin ? 525 : 480, s.pushin ? 350 : 240)}${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ""}</div>`}\n    ${s.text ? `<p class="body16 chunk">${T(s.text)}</p>` : ""}`;
   } else if (key === "meets") body = `\n    <div class="sec chunk">Think of it like...</div>\n    <div class="meets chunk"><figure class="poster">${IMG(C.meets.a.img, C.meets.a.name, 230, 345)}<figcaption>${esc(C.meets.a.name)}</figcaption></figure><div class="x">meets</div><figure class="poster">${IMG(C.meets.b.img, C.meets.b.name, 230, 345)}<figcaption>${esc(C.meets.b.name)}</figcaption></figure></div>`; else if (key === "funding") body = `\n    <div class="sec chunk">Funding</div>\n    <div class="budrow chunk"><div class="boxw bigbudget"><h3>PRODUCTION BUDGET</h3><div class="amt">$3,000</div><div class="bud-sub">scalable with more funding</div></div>\n    <div class="boxw budlist"><h3>WHERE THE MONEY GOES</h3><table>\n      <tr><td>Cast (4 actors, 2 days)</td><td>$1,200</td></tr>\n      <tr><td>Production design: guillotine, 2001 set</td><td>$700</td></tr>\n      <tr><td>Food for cast &amp; crew</td><td>$500</td></tr>\n      <tr><td>Wardrobe, makeup &amp; blood</td><td>$150</td></tr>\n      <tr><td>Insurance</td><td>$150</td></tr>\n      <tr><td>Contingency (10%)</td><td>$300</td></tr>\n      <tr class="tot"><td>TOTAL</td><td>$3,000</td></tr></table>\n      <div class="inkind"><b>IN-KIND:</b> cameras &amp; gear (the U + my own), drives, location</div></div></div>`;
@@ -2009,14 +2009,14 @@ function startDiary(g, animate) {
   let t0 = null, D = 25;
   const draw = () => {
     if (dvOk && DV.readyState >= 2) {
-      const vw = DV.videoWidth, vh = DV.videoHeight, r = Math.max(160 / vw, 120 / vh);
-      ctx.drawImage(DV, (160 - vw * r) / 2, (120 - vh * r) / 2, vw * r, vh * r);
+      const vw = DV.videoWidth, vh = DV.videoHeight, r = Math.max(320 / vw, 240 / vh);
+      ctx.drawImage(DV, (320 - vw * r) / 2, (240 - vh * r) / 2, vw * r, vh * r);
     } else {
-      const img = ctx.createImageData(160, 120);
+      const img = ctx.createImageData(320, 240);
       for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 90 | 0; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
       ctx.putImageData(img, 0, 0);
       ctx.fillStyle = "#ddd"; ctx.font = "10px monospace"; ctx.textAlign = "center";
-      ctx.fillText("jimmy_message.rm", 80, 58); ctx.fillText("buffering...", 80, 72);
+      ctx.font = "18px monospace"; ctx.fillText("jimmy_message.rm", 160, 114); ctx.fillText("buffering...", 160, 140);
     }
   };
   const begin = () => {
@@ -2030,9 +2030,9 @@ function startDiary(g, animate) {
     if (g !== gen) return;
     draw();
     if (t0 !== null && animate) {
-      const p = Math.min(1, (now - t0) / (D * 1000)), e = Math.pow(p, 1.6), sc = 1 + 11 * e;
+      const HOLD = 4, el = (now - t0) / 1000, p = Math.min(1, el / D), q = Math.max(0, Math.min(1, (el - HOLD) / Math.max(1, D - HOLD))), e = q * q * (3 - 2 * q), sc = Math.exp(Math.log(10) * e);
       d.style.transform = `scale(${sc})`;
-      mask.style.opacity = Math.max(0, Math.min(.8, (sc - 4) / 6));
+      mask.style.opacity = Math.max(0, Math.min(.8, (sc - 3.5) / 5));
       seek.style.width = (p * 100) + "%";
       if (p >= 1) stat.textContent = "Stream ended";
     }
