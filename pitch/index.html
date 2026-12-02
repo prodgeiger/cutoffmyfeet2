@@ -2021,7 +2021,7 @@ function startDiary(g, animate) {
   };
   const begin = () => {
     const cr = cv.getBoundingClientRect(), dr = d.getBoundingClientRect();
-    d.style.transformOrigin = `${(cr.left + cr.width / 2 - dr.left) / k}px ${(cr.top + cr.height / 2 - dr.top) / k}px`;
+    d.style.transformOrigin = `${(cr.left + cr.width * .5 - dr.left) / k}px ${(cr.top + cr.height * .34 - dr.top) / k}px`;
     if (dvOk) { D = Math.min(120, Math.max(10, DV.duration || 25)); try { DV.currentTime = 0; DV.play().catch(() => {}); } catch (e) {} }
     stat.textContent = "Playing";
     t0 = performance.now();
@@ -2030,9 +2030,9 @@ function startDiary(g, animate) {
     if (g !== gen) return;
     draw();
     if (t0 !== null && animate) {
-      const p = Math.min(1, (now - t0) / (D * 1000)), e = Math.pow(p, 2.2), sc = 1 + 15 * e;
+      const p = Math.min(1, (now - t0) / (D * 1000)), e = Math.pow(p, 1.6), sc = 1 + 11 * e;
       d.style.transform = `scale(${sc})`;
-      mask.style.opacity = Math.max(0, Math.min(.85, (sc - 2.5) / 6));
+      mask.style.opacity = Math.max(0, Math.min(.8, (sc - 4) / 6));
       seek.style.width = (p * 100) + "%";
       if (p >= 1) stat.textContent = "Stream ended";
     }
