@@ -1005,7 +1005,7 @@
 const CONTENT = {
   login: {
     user: "BRADLEY_GEIGER",
-    pass: "LAS_VEGAS_22"
+    pass: "LAS_VEGAS"
   },
   premise: {
     title: "The Story",
@@ -1330,16 +1330,17 @@ const STEPS = [];
     pass: CONTENT.login.pass
   }, "typePass", "type password");
   add({
-    screen: "title"
-  }, "login", "log in: title card");
-  add({
     screen: "desktop",
     work: true
-  }, "desk", "desktop with my work open");
+  }, "loginDesk", "log in: desktop with my work open");
   add({
     work: false
   }, "closework", "close my work photos");
   add({
+    screen: "title"
+  }, "titlecard", "title card: CUT OFF MY FEET");
+  add({
+    screen: "desktop",
     popups: true
   }, "storm", "pop-up storm");
   add({
@@ -2184,8 +2185,8 @@ function renderWork(st, a, g) {
   const open = [ ...document.querySelectorAll(".workwin") ];
   if (st.work) {
     WORK_SET.forEach((p, j) => {
-      if (a === "desk") {
-        wait(1500 + j * 220, g).then(ok => { if (!ok) return; const v = workWin(j); v.style.zIndex = ++zTop; v.classList.add("pop"); play("click", .3); });
+      if (a === "desk" || a === "loginDesk") {
+        wait((a === "loginDesk" ? 2400 : 1500) + j * 220, g).then(ok => { if (!ok) return; const v = workWin(j); v.style.zIndex = ++zTop; v.classList.add("pop"); play("click", .3); });
       } else if (!$(`w-wk${j}`)) { const v = workWin(j); v.style.zIndex = ++zTop; }
     });
   } else if (a === "closework" && open.length) {
@@ -2303,10 +2304,29 @@ function render(i, animate) {
         play("error", .5);
         tcType(g);
       }));
+    } else if (a === "titlecard") {
+      play("error", .5);
+      tcType(g);
     } else tcFinal();
   }
   if (st.screen === "desktop") {
     if (a === "desk") play("startup", .8);
+    if (a === "loginDesk") {
+      showScreen("login");
+      renderLogin(st);
+      $("okbtn").classList.add("down");
+      wait(180, g).then(ok => {
+        if (!ok) return;
+        $("okbtn").classList.remove("down");
+        $("loading").classList.add("on");
+        return wait(900, g);
+      }).then(ok => {
+        if (!ok) return;
+        $("loading").classList.remove("on");
+        showScreen("desktop");
+        play("startup", .8);
+      });
+    }
     if (st.popups) {
       if (a === "storm") storm(g); else if (!document.querySelector(".popup")) {
         refillPool();
