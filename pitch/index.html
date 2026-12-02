@@ -1532,15 +1532,6 @@ function renderBrowser(st, animate) {
   const chunks = [ ...page.querySelectorAll(".chunk") ];
   const changed = w.dataset.active !== st.active;
   w.dataset.active = st.active;
-  if (animate && changed) {
-    page.style.visibility = "hidden";
-    typeUrl(cur.url, gen).then(ok => {
-      if (!ok) return;
-      page.style.visibility = "";
-      loadEffect(chunks, cur.url, gen);
-    });
-    return;
-  }
   page.style.visibility = "";
   if (!animate) {
     chunks.forEach((c => c.classList.add("in")));
