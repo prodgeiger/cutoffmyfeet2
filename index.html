@@ -644,7 +644,7 @@ Coming Summer 2027.</div>
     <button id="startbtn"><svg data-i="logo"></svg>Start</button>
     <div class="tsep"></div>
     <div id="tasks"></div>
-    <div id="tray"><svg data-i="net" id="net"></svg><svg data-i="speaker" id="vol"></svg><span id="clock" title="Monday, January 07, 2002">12:00 AM</span></div>
+    <div id="tray"><svg data-i="net" id="net"></svg><svg data-i="speaker" id="vol"></svg><span id="clock" title="Saturday, January 05, 2002">12:00 AM</span></div>
   </div>
     <div class="win dialog" id="w-cal" data-title="Date/Time Properties" data-icon="note" style="left:calc(50% - 205px); top:calc(50% - 170px); width:410px;">
     <div class="title"><span class="t">Date/Time Properties</span><button class="tb x" data-act="close">✕</button></div>
@@ -1430,13 +1430,13 @@ function buildCal() {
   const g = document.getElementById("calgrid");
   let h = [ "S", "M", "T", "W", "T", "F", "S" ].map((d => `<b>${d}</b>`)).join("");
   h += "<i></i>".repeat(2);
-  for (let d = 1; d <= 31; d++) h += `<i data-d="${d}" class="${d === 7 ? "sel" : ""}${d === 8 ? " ring" : ""}">${d}</i>`;
+  for (let d = 1; d <= 31; d++) h += `<i data-d="${d}" class="${d === 5 ? "sel" : ""}${d === 6 ? " ring" : ""}">${d}</i>`;
   g.innerHTML = h;
   g.querySelectorAll("i[data-d]").forEach((c => c.addEventListener("click", (() => {
     g.querySelectorAll("i.sel").forEach((x => x.classList.remove("sel")));
     c.classList.add("sel");
     play("click", .5);
-    if (c.dataset.d === "8" && !c.classList.contains("cut")) {
+    if (c.dataset.d === "6" && !c.classList.contains("cut")) {
       play("slice", .8);
       c.classList.add("cut");
     }
