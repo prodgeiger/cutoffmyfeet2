@@ -524,8 +524,6 @@
   .tb.down { box-shadow: var(--pressed); }
   .workwin .vimg img { image-rendering: pixelated; filter: blur(.35px); }
 
-  #dbezel { pointer-events: none; z-index: 49; position: absolute; inset: 9% 8%; border-radius: 5% / 7%; opacity: 0; will-change: transform;
-    box-shadow: 0 0 0 100vmax #0c0c0b, inset 0 0 0 10px #1b1b19, inset 0 0 70px 30px rgba(0,0,0,.85); }
 </style>
 <style>
   html, body { background: #000; overflow: hidden; }
@@ -2024,9 +2022,6 @@ async function ndaSign(g) {
 const DOLLY = document.createElement("div");
 DOLLY.id = "dolly";
 DOLLY.innerHTML = '<div class="dblur"></div><div class="dvig"></div>';
-const BEZEL = document.createElement("div");
-BEZEL.id = "dbezel";
-stage.appendChild(BEZEL);
 stage.appendChild(DOLLY);
 const DV = document.createElement("video");
 DV.src = "img/jimmy_diary.mp4";
@@ -2044,8 +2039,6 @@ function stopDiary() {
   d.style.transition = "";
   d.style.transform = "";
   DOLLY.style.opacity = 0;
-  BEZEL.style.opacity = 0;
-  BEZEL.style.transform = "";
 }
 
 function startDiary(g, animate) {
@@ -2080,12 +2073,6 @@ function startDiary(g, animate) {
       const dx = (Math.sin(el * .53) * 3 + Math.sin(el * 1.37) * 1.2) * e, dy = (Math.cos(el * .41) * 2.2 + Math.sin(el * 1.11) * .9) * e;
       d.style.transform = `translate(${dx}px, ${dy}px) scale(${sc})`;
       DOLLY.style.opacity = Math.min(1, e * 1.3);
-      const bz = $("dbezel");
-      if (bz) {
-        bz.style.transformOrigin = d.style.transformOrigin;
-        bz.style.transform = `translate(${dx * 2.2}px, ${dy * 2.2}px) scale(${Math.pow(sc, 1.7)})`;
-        bz.style.opacity = Math.max(0, Math.min(1, (el - HOLD) / 2.5));
-      }
       const gl = $("dglare"); if (gl) gl.style.backgroundPosition = `${30 - e * 60}% 0`;
       mask.style.opacity = Math.max(0, Math.min(.8, (sc - 3.5) / 5));
       seek.style.width = (p * 100) + "%";
