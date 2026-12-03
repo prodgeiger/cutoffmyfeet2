@@ -2069,12 +2069,12 @@ function startDiary(g, animate) {
     if (g !== gen) return;
     draw();
     if (t0 !== null && animate) {
-      const HOLD = 30, el = (now - t0) / 1000, p = Math.min(1, el / D), q = Math.max(0, Math.min(1, (el - HOLD) / Math.max(1, D - HOLD))), e = q * q * (3 - 2 * q), sc = Math.exp(Math.log(10) * e);
+      const HOLD = 30, el = (now - t0) / 1000, p = Math.min(1, el / D), q = Math.max(0, Math.min(1, (el - HOLD) / Math.max(1, D - HOLD))), A = .18, B = .12, vm = 1 / (1 - A / 2 - B / 2), e = q < A ? vm * q * q / (2 * A) : q < 1 - B ? vm * (A / 2 + q - A) : 1 - vm * (1 - q) * (1 - q) / (2 * B), sc = Math.exp(Math.log(4.2) * e);
       const dx = (Math.sin(el * .53) * 3 + Math.sin(el * 1.37) * 1.2) * e, dy = (Math.cos(el * .41) * 2.2 + Math.sin(el * 1.11) * .9) * e;
       d.style.transform = `translate(${dx}px, ${dy}px) scale(${sc})`;
       DOLLY.style.opacity = Math.min(1, e * 1.3);
       const gl = $("dglare"); if (gl) gl.style.backgroundPosition = `${30 - e * 60}% 0`;
-      mask.style.opacity = Math.max(0, Math.min(.8, (sc - 3.5) / 5));
+      mask.style.opacity = Math.max(0, Math.min(.55, (sc - 2) / 3.5));
       seek.style.width = (p * 100) + "%";
       if (p >= 1) stat.textContent = "Stream ended";
     }
