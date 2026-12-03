@@ -681,6 +681,7 @@ Coming Summer 2027.</div>
 <div id="shutdown"><div>It's now safe to turn off<br>your computer.</div><small id="restart">[ click to restart ]</small></div>
 
 <script>
+if (/[?&]quiet\b/.test(location.search)) HTMLMediaElement.prototype.play = function () { this.muted = true; return Promise.resolve(); };
 const SND = {};
 
 let muted = false;
