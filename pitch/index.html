@@ -2039,10 +2039,12 @@ function stopDiary() {
   d.style.transition = "";
   d.style.transform = "";
   DOLLY.style.opacity = 0;
+  const pg = $("page"); if (pg) pg.style.overflow = "";
 }
 
 function startDiary(g, animate) {
   const cv = $("dcv"); if (!cv) return;
+  const pg = $("page"); if (pg) { pg.scrollTop = 0; pg.style.overflow = "hidden"; }
   const ctx = cv.getContext("2d"), mask = $("dmask"), seek = $("dseek"), stat = $("dstat");
   const d = $("desktop"), k = stage.getBoundingClientRect().width / stage.offsetWidth;
   let t0 = null, D = 25;
