@@ -2069,7 +2069,7 @@ function startDiary(g, animate) {
     if (g !== gen) return;
     draw();
     if (t0 !== null && animate) {
-      const HOLD = 17, el = (now - t0) / 1000, p = Math.min(1, el / D), q = Math.max(0, Math.min(1, (el - HOLD) / Math.max(1, D - HOLD))), e = q * q * (3 - 2 * q), sc = Math.exp(Math.log(10) * e);
+      const HOLD = 30, el = (now - t0) / 1000, p = Math.min(1, el / D), q = Math.max(0, Math.min(1, (el - HOLD) / Math.max(1, D - HOLD))), e = q * q * (3 - 2 * q), sc = Math.exp(Math.log(10) * e);
       const dx = (Math.sin(el * .53) * 3 + Math.sin(el * 1.37) * 1.2) * e, dy = (Math.cos(el * .41) * 2.2 + Math.sin(el * 1.11) * .9) * e;
       d.style.transform = `translate(${dx}px, ${dy}px) scale(${sc})`;
       DOLLY.style.opacity = Math.min(1, e * 1.3);
