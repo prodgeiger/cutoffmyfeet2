@@ -1083,8 +1083,8 @@ const CONTENT = {
   techs: {
     title: "TECH SPECIALISTS FOR HIRE!!! websites, coding, LAN parties",
     pay: "$50 + a case of Mountain Dew Code Red",
-    img: "joshtim.jpg",
-    body: [ "Hi. We are Josh and Tim. Between the two of us we have a combined 20 YEARS of tech specialty experience.", "No job too big or too small. We can do:" ],
+    img: "timeric.jpg",
+    body: [ "Hi. We are Tim and Eric. Between the two of us we have a combined 20 YEARS of tech specialty experience.", "No job too big or too small. We can do:" ],
     list: [ "Websites (HTML, banners, guestbooks, hit counters)", "Coding of all kinds", "Webcams and streaming video", "LAN party setup and networking (we bring the cables)", "Virus removal / computer tune ups" ],
     sign: "Serious inquiries only. We can start tonight."
   },
@@ -1260,7 +1260,7 @@ function nlPage(i) {
 
 function clPage() {
   const o = CONTENT.techs;
-  return `<div class="cl"><div class="crumb chunk"><b>cityslist</b> &gt; <a>salt lake city</a> &gt; <a>services</a> &gt; <a>computer services</a></div>\n    <h2 class="chunk">${esc(o.title)} <span class="purple">(Salt Lake City)</span></h2>\n    <div class="meta chunk">Date: 2001-11-18, 1:37AM MST &nbsp;&middot;&nbsp; Reply to: <a>serv-41187@cityslist.org</a></div>\n    <div class="post chunk"><div class="txt">${o.body.map((p => `<p>${esc(p)}</p>`)).join("")}\n      <ul>${o.list.map((l => `<li>${esc(l)}</li>`)).join("")}</ul>\n      <p><b>Rates:</b> ${esc(o.pay)}</p><p>${esc(o.sign)}</p><p>- Josh &amp; Tim</p></div>\n      <figure class="clfig">${IMG(o.img, "photo", 380, 242)}<figcaption>us at our last LAN party</figcaption></figure></div>\n    <div class="foot chunk">PostingID: 41187263 &nbsp;&middot;&nbsp; <a>email this posting to a friend</a> &nbsp;&middot;&nbsp; <a>flag as miscategorized</a></div></div>`;
+  return `<div class="cl"><div class="crumb chunk"><b>cityslist</b> &gt; <a>salt lake city</a> &gt; <a>services</a> &gt; <a>computer services</a></div>\n    <h2 class="chunk">${esc(o.title)} <span class="purple">(Salt Lake City)</span></h2>\n    <div class="meta chunk">Date: 2001-11-18, 1:37AM MST &nbsp;&middot;&nbsp; Reply to: <a>serv-41187@cityslist.org</a></div>\n    <div class="post chunk"><div class="txt">${o.body.map((p => `<p>${esc(p)}</p>`)).join("")}\n      <ul>${o.list.map((l => `<li>${esc(l)}</li>`)).join("")}</ul>\n      <p><b>Rates:</b> ${esc(o.pay)}</p><p>${esc(o.sign)}</p><p>- Tim &amp; Eric</p></div>\n      <figure class="clfig">${IMG(o.img, "photo", 380, 242)}<figcaption>us at our last LAN party</figcaption></figure></div>\n    <div class="foot chunk">PostingID: 41187263 &nbsp;&middot;&nbsp; <a>email this posting to a friend</a> &nbsp;&middot;&nbsp; <a>flag as miscategorized</a></div></div>`;
 }
 
 function bbPage() {
@@ -1364,7 +1364,7 @@ const STEPS = [];
   add(tab("cmf", "cmf", "meets"), "page", "X meets Y");
   add(tab("nl", "nl", 0), "page", "character 1");
   add(tab("nl", "nl", 1), "page", "character 2");
-  add(tab("cl", "cl", 0), "page", "Josh & Tim (cityslist)");
+  add(tab("cl", "cl", 0), "page", "Tim & Eric (cityslist)");
   add(tab("cmf", "cmf", "home"), "page", "back to homepage");
   add(tab("cmf", "cmf", "funding"), "page", "funding");
   add(tab("bb", "bb", 0), "page", "cameras");
