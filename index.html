@@ -508,14 +508,14 @@
 <div id="splash" class="screen on">
   <div class="brand">
     <div class="mark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div>
-    <div class="name">Kestrel<sup>98</sup></div>
+    <div class="name">Geiger<sup>98</sup></div>
     <div class="sub">OPERATING SYSTEM</div>
   </div>
   <div class="bar"></div>
 </div>
 
 <div id="desktop" class="screen">
-  <div id="wallpaper"><div class="wmark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div><div class="wname">Kestrel<sup>98</sup></div></div>
+  <div id="wallpaper"><div class="wmark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div><div class="wname">Geiger<sup>98</sup></div></div>
   <div id="icons"></div>
 
     <div class="win" id="w-browser" data-title="CutOffMyFeet - WebSurfer" data-icon="globe" style="left:100px; top:12px; width:min(860px, calc(100% - 116px)); height:calc(100% - 52px);">
@@ -538,8 +538,8 @@
     <div class="statusbar"><div id="bstatus">Done</div><div class="progress" id="prog"></div><div>Internet zone</div></div>
   </div>
 
-    <div class="win dialog" id="w-dial" data-title="Connecting to KestrelNet" data-icon="phone" style="left:calc(50% - 175px); top:calc(50% - 90px); width:350px;">
-    <div class="title"><svg data-i="phone"></svg><span class="t">Connecting to KestrelNet</span><button class="tb x" data-act="close">✕</button></div>
+    <div class="win dialog" id="w-dial" data-title="Connecting to GeigerNet" data-icon="phone" style="left:calc(50% - 175px); top:calc(50% - 90px); width:350px;">
+    <div class="title"><svg data-i="phone"></svg><span class="t">Connecting to GeigerNet</span><button class="tb x" data-act="close">✕</button></div>
     <div class="body">
       <div class="anim"><svg data-i="computer" style="left:0"></svg><div class="dots"></div><svg data-i="globe" style="left:60px"></svg></div>
       <div class="fields">Status: <b id="dialstat">Dialing...</b><br>Phone number: 555-0198<br>Speed: <span id="dialspeed">--</span></div>
@@ -630,7 +630,7 @@ Coming Summer 2027.</div>
   </div>
 
   <div id="startmenu">
-    <div class="side"><b>Kestrel</b>98</div>
+    <div class="side"><b>Geiger</b>98</div>
     <ul>
       <li class="arrow"><svg data-i="folder"></svg>Programs</li>
       <li class="arrow"><svg data-i="note"></svg>Documents</li>
@@ -2096,7 +2096,7 @@ function tmCursor(x, y) {
 
 function drawBSOD() {
   tmClear();
-  tmCenter(7, " Kestrel ", VGA_COL.blue, VGA_COL.gray);
+  tmCenter(7, " Geiger ", VGA_COL.blue, VGA_COL.gray);
   const L = [ "A fatal exception 0E has occurred at 0028:C0011E36 in VXD BROADCAST(01) +", "00010E36. The current application will be terminated.", "", "*  live.cutoffmyfeet.net is not responding.", "*  Too many users are connected.", "*  Press CTRL+ALT+DEL again to restart your computer. You will", "   lose any unsaved information in all applications." ];
   L.forEach(((l, i) => tmPut(3, 9 + i, l)));
   tmCenter(17, "Press any key to continue  ");
@@ -2224,8 +2224,8 @@ async function bios() {
     t.innerHTML = t.innerHTML.replace(/<span class="cursor"><\/span>$/, "") + html + '\n<span class="cursor"></span>';
   };
   t.innerHTML = '<span class="cursor"></span>';
-  await line('<span class="hi">Kestrel Modular BIOS v4.51PG</span>, An Energy Star Ally', 150);
-  await line("Copyright (C) 1984-2001, Kestrel Systems, Inc.", 40);
+  await line('<span class="hi">Geiger Modular BIOS v4.51PG</span>, An Energy Star Ally', 150);
+  await line("Copyright (C) 1984-2001, Geiger Systems, Inc.", 40);
   await line("", 40);
   await line("Pentium-II CPU at 400MHz", 100);
   t.innerHTML = t.innerHTML.replace(/<span class="cursor"><\/span>$/, "") + 'Memory Test :  <span id="mem">0</span>K';
@@ -2237,14 +2237,14 @@ async function bios() {
   mem.innerHTML = '131072 <span class="ok">OK</span>';
   t.innerHTML += '\n<span class="cursor"></span>';
   await line("", 60);
-  await line("Kestrel Plug and Play BIOS Extension v1.0A", 60);
+  await line("Geiger Plug and Play BIOS Extension v1.0A", 60);
   await line('  Detecting IDE Primary Master  ... <span class="hi">QUANTUM FIREBALL 6.4GB</span>', 160);
   await line("  Detecting IDE Primary Slave   ... None", 90);
   await line('  Detecting IDE Secondary Master... <span class="hi">CD-ROM 32X</span>', 120);
   await line("  Detecting IDE Secondary Slave ... None", 80);
   await line("", 40);
   await line('Verifying DMI Pool Data ........ <span class="ok">Update Success</span>', 200);
-  await line("Starting Kestrel 98...", 150);
+  await line("Starting Geiger 98...", 150);
   await sleep(skipping ? 50 : 300);
 }
 
