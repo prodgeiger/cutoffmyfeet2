@@ -119,7 +119,6 @@ function second() {
  if (beat == 4) { t = 1258 - Math.floor(39 * Math.pow(Math.min(1, bt / 32), .85)); while (mem > t) { mem--; gone++; addRow(false); } if (tick % 6 == 0) addLog("telnet: Unable to connect to remote host"); }
  if (beat == 5 && bt <= BOOT.length) addLog(BOOT[bt - 1]);
  if (beat == 6) { t = bt < 9 ? 1219 + Math.floor(bt * 3.4) : bt < 18 ? 1249 : bt < 20 ? 1250 : 1251; while (mem < t) { mem++; addRow(true); } }
- if (beat == 1 && bt == 26) tv("tvad.gif");
  if (!up || tick % 3 == 0 || (beat == 6 && bt > 16)) drawStats(); drawMem(); drawLog();
  if (!real) document.getElementById("clk").innerHTML = "2:" + P2(47 + Math.floor(tick / 60)) + " PM";
  if (auto && B[beat][1] && bt >= B[beat][1]) setBeat(beat + 1, true);
